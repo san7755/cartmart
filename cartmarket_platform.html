@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CartMarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --saffron:#F59E0B;--saffron-dark:#D97706;--saffron-pale:#FEF3C7;
+  --earth:#3B1F0A;--earth-mid:#6B3D1E;
+  --cream:#FFFBF5;--cream2:#FFF7EB;
+  --green:#065F46;--green-light:#D1FAE5;
+  --text:#1C0A00;--text2:#6B4226;--text3:#9A7B5C;
+  --border:#F0D9B5;--radius:14px;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--font-body);background:var(--cream);color:var(--text);min-height:100vh}
+
+nav{background:#fff;border-bottom:1.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.logo{font-family:var(--font-head);font-weight:800;font-size:22px;color:var(--earth);display:flex;align-items:center;gap:8px}
+.logo span{background:var(--saffron);color:#fff;padding:2px 10px;border-radius:8px;font-size:20px}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{padding:7px 16px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text2);transition:all 0.15s;font-family:var(--font-body)}
+.nav-tab:hover{background:var(--cream2)}
+.nav-tab.active{background:var(--saffron);color:#fff}
+.nav-right{display:flex;gap:8px;align-items:center}
+.btn{padding:9px 20px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all 0.18s;font-family:var(--font-body)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--saffron);color:var(--saffron)}
+.btn-primary{background:var(--saffron);color:#fff}
+.btn-primary:hover{background:var(--saffron-dark);transform:translateY(-1px)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-ghost{background:transparent;border:none;color:var(--text3);font-size:13px;cursor:pointer;font-family:var(--font-body);padding:6px 10px;border-radius:8px}
+.btn-ghost:hover{background:var(--cream2);color:var(--text)}
+
+main{padding:0;min-height:calc(100vh - 64px)}
+
+/* PAGE: HERO */
+.hero{background:linear-gradient(135deg,#FEF3C7 0%,#FFFBF5 60%,#D1FAE5 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,#F59E0B22 0%,transparent 70%);border-radius:50%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--border);border-radius:100px;padding:5px 14px;font-size:13px;font-weight:500;color:var(--saffron-dark);margin-bottom:1.5rem}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;line-height:1.1;color:var(--earth);max-width:700px;margin:0 auto 1.2rem}
+.hero h1 em{font-style:normal;color:var(--saffron-dark)}
+.hero-sub{font-size:1.1rem;color:var(--text2);max-width:520px;margin:0 auto 2.5rem;line-height:1.7;font-weight:300}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-ctas .btn-primary{padding:13px 32px;font-size:15px;border-radius:12px}
+.hero-ctas .btn-outline{padding:13px 32px;font-size:15px;border-radius:12px}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:3.5rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--earth)}
+.stat-label{font-size:13px;color:var(--text3);margin-top:2px}
+
+/* SECTION */
+.section{padding:3rem 2rem}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.8rem}
+.section-title{font-family:var(--font-head);font-weight:700;font-size:1.5rem;color:var(--earth)}
+.section-sub{font-size:14px;color:var(--text3);margin-top:4px;font-weight:300}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:8px;margin-bottom:1.8rem;overflow-x:auto;padding-bottom:4px}
+.filter-chip{padding:7px 16px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--text2);white-space:nowrap;transition:all 0.15s;font-family:var(--font-body)}
+.filter-chip:hover{border-color:var(--saffron);color:var(--saffron)}
+.filter-chip.active{background:var(--saffron);border-color:var(--saffron);color:#fff}
+
+/* CART GRID */
+.cart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.cart-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all 0.2s;cursor:pointer}
+.cart-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(245,158,11,0.15);border-color:var(--saffron)}
+.cart-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative}
+.cart-badge{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;font-family:var(--font-body)}
+.badge-rent{background:var(--green-light);color:var(--green)}
+.badge-buy{background:var(--saffron-pale);color:var(--saffron-dark)}
+.badge-hot{background:#FEE2E2;color:#DC2626}
+.cart-body{padding:1rem 1.1rem 1.2rem}
+.cart-name{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--earth);margin-bottom:4px}
+.cart-meta{font-size:13px;color:var(--text3);display:flex;gap:12px;margin-bottom:0.8rem}
+.cart-meta i{font-size:13px;vertical-align:-1px;margin-right:3px}
+.cart-price-row{display:flex;align-items:center;justify-content:space-between}
+.cart-price{font-family:var(--font-head);font-weight:700;font-size:1.15rem;color:var(--saffron-dark)}
+.cart-price span{font-size:12px;font-weight:400;color:var(--text3)}
+.add-btn{width:34px;height:34px;border-radius:10px;background:var(--saffron);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.add-btn:hover{background:var(--saffron-dark);transform:scale(1.08)}
+
+/* AD MARKETPLACE */
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+.ad-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.4rem;transition:all 0.2s}
+.ad-card:hover{border-color:var(--saffron);box-shadow:0 8px 30px rgba(245,158,11,0.1)}
+.ad-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.ad-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--cream2)}
+.ad-title{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--earth)}
+.ad-category{font-size:12px;color:var(--text3);margin-top:2px}
+.ad-features{display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem}
+.ad-feature{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.ad-feature i{color:var(--saffron);font-size:14px}
+.ad-footer{display:flex;align-items:center;justify-content:space-between}
+.ad-price-tag{font-family:var(--font-head);font-weight:700;color:var(--earth)}
+.ad-price-tag small{font-weight:400;font-size:12px;color:var(--text3)}
+
+/* ENTREPRENEUR */
+.journey-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.step-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.4rem;position:relative;overflow:hidden}
+.step-num{font-family:var(--font-head);font-weight:800;font-size:3.5rem;color:var(--saffron-pale);position:absolute;top:-8px;right:12px;line-height:1}
+.step-icon{font-size:1.6rem;margin-bottom:0.7rem}
+.step-title{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--earth);margin-bottom:0.5rem}
+.step-desc{font-size:13.5px;color:var(--text2);line-height:1.6;font-weight:300}
+
+/* AI CHAT */
+.ai-section{background:var(--earth);border-radius:20px;padding:2rem;color:#fff;margin:2rem}
+.ai-title{font-family:var(--font-head);font-weight:700;font-size:1.3rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:10px}
+.ai-sub{font-size:14px;color:#D4A96A;margin-bottom:1.5rem;font-weight:300}
+.ai-messages{display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto;margin-bottom:1rem;padding-right:4px}
+.ai-msg{padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.6;max-width:85%}
+.ai-msg.user{background:#6B3D1E;color:#FFF7EB;align-self:flex-end;margin-left:auto}
+.ai-msg.bot{background:#2C1405;color:#FDE68A;align-self:flex-start;border:1px solid #6B3D1E}
+.ai-msg.thinking{opacity:0.6;font-style:italic}
+.ai-input-row{display:flex;gap:8px}
+.ai-input{flex:1;background:#2C1405;border:1.5px solid #6B3D1E;border-radius:10px;padding:10px 14px;color:#FFF7EB;font-size:14px;font-family:var(--font-body);outline:none}
+.ai-input::placeholder{color:#9A7B5C}
+.ai-input:focus{border-color:var(--saffron)}
+.ai-send{width:42px;height:42px;border-radius:10px;background:var(--saffron);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ai-send:hover{background:var(--saffron-dark)}
+.ai-send:disabled{opacity:0.4;cursor:not-allowed}
+.ai-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.ai-pill{background:transparent;border:1px solid #6B3D1E;color:#D4A96A;font-size:12px;padding:5px 12px;border-radius:100px;cursor:pointer;font-family:var(--font-body);transition:all 0.15s}
+.ai-pill:hover{background:#6B3D1E;color:#FFF7EB}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.dash-metric{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:1rem 1.2rem}
+.dash-metric-val{font-family:var(--font-head);font-weight:700;font-size:1.6rem;color:var(--earth)}
+.dash-metric-label{font-size:12px;color:var(--text3);margin-top:4px}
+.dash-metric-delta{font-size:12px;color:var(--green);margin-top:2px;display:flex;align-items:center;gap:3px}
+
+/* PROFILE */
+.profile-hero{background:linear-gradient(135deg,var(--earth) 0%,#6B3D1E 100%);padding:3rem 2rem;color:#fff;text-align:center}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:var(--saffron);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:2rem;color:#fff}
+.profile-name{font-family:var(--font-head);font-weight:700;font-size:1.4rem}
+.profile-role{font-size:14px;color:#D4A96A;margin-top:4px}
+
+/* TABS INNER */
+.inner-tabs{display:flex;gap:4px;padding:0 2rem;background:#fff;border-bottom:1.5px solid var(--border)}
+.inner-tab{padding:12px 18px;font-size:14px;font-weight:500;cursor:pointer;border-bottom:2.5px solid transparent;color:var(--text2);transition:all 0.15s;font-family:var(--font-body);background:transparent;border-left:none;border-right:none;border-top:none}
+.inner-tab:hover{color:var(--earth)}
+.inner-tab.active{border-bottom-color:var(--saffron);color:var(--saffron-dark)}
+
+/* MISC */
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--text3)}
+.empty-state i{font-size:3rem;display:block;margin-bottom:1rem}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500;border:1px solid var(--border);background:var(--cream2);color:var(--text2)}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--earth);color:#FFF7EB;padding:12px 20px;border-radius:12px;font-size:14px;z-index:999;transform:translateY(100px);opacity:0;transition:all 0.3s;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateY(0);opacity:1}
+
+.page{display:none}.page.active{display:block}
+
+.cta-banner{background:var(--saffron-pale);border:1.5px dashed var(--saffron);border-radius:var(--radius);padding:1.4rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 2rem 2rem;flex-wrap:wrap}
+.cta-banner p{font-size:14px;color:var(--earth-mid);line-height:1.5}
+.cta-banner strong{font-family:var(--font-head);font-weight:700;color:var(--earth);font-size:1rem;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>🛒</span> CartMarket</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Explore</button>
+    <button class="nav-tab" onclick="showPage('advertise')">Advertise</button>
+    <button class="nav-tab" onclick="showPage('start')">Start a Business</button>
+    <button class="nav-tab" onclick="showPage('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-outline btn-sm">List a Cart</button>
+    <button class="btn btn-primary btn-sm">Sign Up Free</button>
+  </div>
+</nav>
+
+<div id="toast" class="toast"><i class="ti ti-check"></i> <span id="toast-msg">Added to wishlist</span></div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">🌍 Empowering street entrepreneurs everywhere</div>
+    <h1>Launch your cart business <em>today</em></h1>
+    <p class="hero-sub">Browse, rent or buy street vending carts. Get marketing support. Connect with suppliers. Everything you need to start selling.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="showPage('start')">Start a Business →</button>
+      <button class="btn btn-outline" onclick="showPage('advertise')">Advertise on Carts</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Carts listed</div></div>
+      <div class="stat"><div class="stat-num">18 cities</div><div class="stat-label">Across India</div></div>
+      <div class="stat"><div class="stat-num">₹0</div><div class="stat-label">To get started</div></div>
+      <div class="stat"><div class="stat-num">340+</div><div class="stat-label">Brands advertising</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-title">Browse Carts</div><div class="section-sub">Rent weekly or buy outright — all sizes, all types</div></div>
+      <button class="btn-ghost">View all <i class="ti ti-arrow-right"></i></button>
+    </div>
+    <div class="filter-bar" id="cartFilters">
+      <button class="filter-chip active" onclick="filterCarts(this,'all')">All Types</button>
+      <button class="filter-chip" onclick="filterCarts(this,'food')">🍔 Food</button>
+      <button class="filter-chip" onclick="filterCarts(this,'juice')">🥤 Juice & Drinks</button>
+      <button class="filter-chip" onclick="filterCarts(this,'icecream')">🍦 Ice Cream</button>
+      <button class="filter-chip" onclick="filterCarts(this,'tea')">☕ Tea & Coffee</button>
+      <button class="filter-chip" onclick="filterCarts(this,'other')">📦 Other</button>
+    </div>
+    <div class="cart-grid" id="cartGrid"></div>
+  </div>
+
+  <!-- AI ADVISOR -->
+  <div class="ai-section">
+    <div class="ai-title"><i class="ti ti-robot" style="color:var(--saffron)"></i> CartGPT — Your Business Advisor</div>
+    <div class="ai-sub">Ask anything about starting your cart business — costs, locations, products, permits...</div>
+    <div class="ai-pills" id="aiPills">
+      <button class="ai-pill" onclick="sendAiPill(this)">What cart should I start with ₹20,000?</button>
+      <button class="ai-pill" onclick="sendAiPill(this)">Best locations for an ice cream cart</button>
+      <button class="ai-pill" onclick="sendAiPill(this)">How do I get my first customers?</button>
+      <button class="ai-pill" onclick="sendAiPill(this)">What permits do I need in Delhi?</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">👋 Hi! I'm CartGPT. Ask me anything about starting or growing your cart business — from budget planning to finding the best spots in your city.</div>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="aiInput" placeholder="Ask about budgets, locations, products..." onkeydown="if(event.key==='Enter')sendAiMsg()">
+      <button class="ai-send" id="aiSendBtn" onclick="sendAiMsg()"><i class="ti ti-send"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ADVERTISE PAGE -->
+<div id="page-advertise" class="page">
+  <div style="padding:2.5rem 2rem 0">
+    <h2 style="font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--earth);margin-bottom:0.5rem">Advertise on Street Carts</h2>
+    <p style="color:var(--text2);font-size:15px;font-weight:300;max-width:560px;line-height:1.7">Reach thousands of daily customers in high-traffic areas through branded cart posters, umbrellas, and vehicle wraps — at a fraction of traditional outdoor ad costs.</p>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-title">Ad Packages</div><div class="section-sub">Affordable brand exposure on the street</div></div>
+    </div>
+    <div class="ad-grid" id="adGrid"></div>
+  </div>
+  <div class="cta-banner">
+    <div>
+      <strong>Custom brand campaign?</strong>
+      <p>We'll match you with cart networks in your target area, manage artwork, and report daily impressions across all your carts.</p>
+    </div>
+    <button class="btn btn-primary" onclick="showToast('Campaign inquiry sent! We\'ll contact you within 24 hrs.')">Get a Custom Quote →</button>
+  </div>
+</div>
+
+<!-- START BUSINESS PAGE -->
+<div id="page-start" class="page">
+  <div style="padding:2.5rem 2rem 0">
+    <h2 style="font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--earth);margin-bottom:0.5rem">Your Entrepreneurship Journey</h2>
+    <p style="color:var(--text2);font-size:15px;font-weight:300;max-width:560px;line-height:1.7">We've helped 1,200+ people launch their first street business. Follow these steps and you'll be selling within days.</p>
+  </div>
+  <div class="section">
+    <div class="section-title" style="margin-bottom:1.2rem">4 steps to your first sale</div>
+    <div class="journey-grid" id="journeyGrid"></div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="section-title" style="margin-bottom:1.2rem">🌟 Success Stories</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem" id="storiesGrid"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="page-dashboard" class="page">
+  <div class="profile-hero">
+    <div class="profile-avatar">R</div>
+    <div class="profile-name">Rahul Sharma</div>
+    <div class="profile-role">Cart Entrepreneur · Delhi · Member since 2024</div>
+  </div>
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="switchDashTab(this,'overview')">Overview</button>
+    <button class="inner-tab" onclick="switchDashTab(this,'mycarts')">My Carts</button>
+    <button class="inner-tab" onclick="switchDashTab(this,'adrevenue')">Ad Revenue</button>
+  </div>
+
+  <div id="dash-overview" class="section">
+    <div class="dash-grid">
+      <div class="dash-metric"><div class="dash-metric-val">₹48,200</div><div class="dash-metric-label">Monthly Revenue</div><div class="dash-metric-delta"><i class="ti ti-trending-up" style="font-size:12px"></i> +12% this month</div></div>
+      <div class="dash-metric"><div class="dash-metric-val">3</div><div class="dash-metric-label">Active Carts</div><div class="dash-metric-delta"><i class="ti ti-check" style="font-size:12px"></i> All running</div></div>
+      <div class="dash-metric"><div class="dash-metric-val">₹8,400</div><div class="dash-metric-label">Ad Income This Month</div><div class="dash-metric-delta"><i class="ti ti-trending-up" style="font-size:12px"></i> New brand sponsor</div></div>
+      <div class="dash-metric"><div class="dash-metric-val">4.8★</div><div class="dash-metric-label">Avg Cart Rating</div></div>
+    </div>
+    <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.4rem">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--earth);margin-bottom:1rem">Upcoming Tasks</div>
+      <div style="display:flex;flex-direction:column;gap:10px" id="taskList"></div>
+    </div>
+  </div>
+
+  <div id="dash-mycarts" class="section" style="display:none">
+    <div class="cart-grid" id="myCartsGrid"></div>
+  </div>
+
+  <div id="dash-adrevenue" class="section" style="display:none">
+    <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.6rem">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--earth);margin-bottom:1.4rem">Active Brand Partnerships</div>
+      <div style="display:flex;flex-direction:column;gap:12px" id="partnershipsList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const carts = [
+  {id:1,name:'Classic Juice Cart',type:'juice',emoji:'🥤',price:1200,unit:'month',buy:18000,city:'Delhi',rating:4.8,mode:'rent',hot:false,desc:'Stainless steel, 6 fruit slots, umbrella included'},
+  {id:2,name:'Ice Cream Trolley',type:'icecream',emoji:'🍦',price:25000,unit:'',buy:25000,city:'Mumbai',rating:4.9,mode:'buy',hot:true,desc:'Freezer cart, 4 drawers, branded wrap ready'},
+  {id:3,name:'Street Food Cart Pro',type:'food',emoji:'🍔',price:1800,unit:'month',buy:32000,city:'Bangalore',rating:4.7,mode:'rent',hot:false,desc:'Gas stove, storage cabinet, rain cover'},
+  {id:4,name:'Masala Chai Cart',type:'tea',emoji:'☕',price:900,unit:'month',buy:14000,city:'Jaipur',rating:4.6,mode:'rent',hot:false,desc:'Stainless urns, cup shelf, elegant branding'},
+  {id:5,name:'Fruit Chaat Cart',type:'food',emoji:'🥗',price:800,unit:'month',buy:12000,city:'Delhi',rating:4.5,mode:'rent',hot:false,desc:'With chopping board, display glass, LED light'},
+  {id:6,name:'Kulfi & Candy Cart',type:'icecream',emoji:'🍡',price:1100,unit:'month',buy:16000,city:'Pune',rating:4.7,mode:'rent',hot:true,desc:'Colourful design, freezer + ambient shelf'},
+];
+const adPackages = [
+  {icon:'🏷️',title:'Poster Package',category:'Print Advertising',price:'₹2,500',unit:'/month/cart',features:['Custom A1 posters printed & installed','12 carts minimum reach','Rotate creatives monthly','QR code tracking']},
+  {icon:'☂️',title:'Branded Umbrella',category:'Overhead Branding',price:'₹4,200',unit:'/quarter/cart',features:['Full-colour umbrella wrap','Premium sunprint quality','Logo on 3 sides','40+ daily impressions']},
+  {icon:'📢',title:'City Campaign',category:'Multi-Cart Network',price:'₹18,000',unit:'/month',features:['50 carts across 1 city','Mixed format: poster + umbrella','Impressions dashboard','Dedicated account manager']},
+  {icon:'🚀',title:'Launch Blitz',category:'New Brand Entry',price:'₹8,000',unit:'/2 weeks',features:['20 premium-location carts','Same-day installation','Social media content kit','First-buy discount tags']},
+];
+const steps = [
+  {num:'1',icon:'🔍',title:'Explore & Choose',desc:'Browse cart types by city, budget and product category. Compare rent vs buy options.'},
+  {num:'2',icon:'📋',title:'Apply & Verify',desc:'Submit basic KYC, choose your location preference, and get approved within 48 hours.'},
+  {num:'3',icon:'🛒',title:'Receive Your Cart',desc:'Cart delivered to your doorstep or collect from nearest hub. Setup training included.'},
+  {num:'4',icon:'💰',title:'Start Selling & Earn',desc:'Get your first customers, accept ad partnerships for extra income, and grow.'},
+];
+const stories = [
+  {name:'Priya M.',city:'Delhi',cart:'Juice Cart',income:'₹32,000/mo',quote:'Started with ₹800 rent. Within 6 months I bought the cart outright.'},
+  {name:'Suresh K.',city:'Mumbai',cart:'Ice Cream',income:'₹45,000/mo',quote:'Two ice cream carts during summer. Brands pay me extra for umbrella ads.'},
+  {name:'Fatima B.',city:'Bangalore',cart:'Food Cart',income:'₹28,000/mo',quote:'Lost my job in 2023. CartMarket helped me become self-employed in 3 days.'},
+];
+const tasks = [
+  {done:false,text:'Renew cart rental — Lajpat Nagar (due in 3 days)',urgent:true},
+  {done:true,text:'Upload new Amul ad banner to Ice Cream Cart #2'},
+  {done:false,text:'Submit monthly earnings report',urgent:false},
+  {done:false,text:'Confirm new location permit — Connaught Place',urgent:false},
+];
+const partnerships = [
+  {brand:'Amul',type:'Umbrella branding',cart:'Ice Cream Cart #1',monthly:'₹3,200',status:'Active'},
+  {brand:'Thums Up',type:'Poster package',cart:'Juice Cart #1',monthly:'₹2,500',status:'Active'},
+  {brand:'Lay\'s',type:'Poster package',cart:'Food Cart #3',monthly:'₹2,700',status:'Pending'},
+];
+
+let currentFilter = 'all';
+
+function renderCarts(filter='all'){
+  const grid = document.getElementById('cartGrid');
+  const filtered = filter==='all' ? carts : carts.filter(c=>c.type===filter);
+  grid.innerHTML = filtered.map(c=>`
+    <div class="cart-card">
+      <div class="cart-img" style="background:${c.hot?'#FEF3C7':'#FFF7EB'}">
+        <span>${c.emoji}</span>
+        <span class="cart-badge ${c.mode==='rent'?'badge-rent':'badge-buy'}">${c.mode==='rent'?'For Rent':'For Sale'}</span>
+        ${c.hot?'<span class="cart-badge badge-hot" style="left:auto;right:10px">🔥 Hot</span>':''}
+      </div>
+      <div class="cart-body">
+        <div class="cart-name">${c.name}</div>
+        <div class="cart-meta"><span><i class="ti ti-map-pin"></i>${c.city}</span><span><i class="ti ti-star-filled" style="color:var(--saffron)"></i>${c.rating}</span></div>
+        <div style="font-size:12.5px;color:var(--text3);margin-bottom:0.8rem;font-weight:300">${c.desc}</div>
+        <div class="cart-price-row">
+          <div class="cart-price">₹${c.price.toLocaleString()} <span>${c.unit?'/'+c.unit:'one-time'}</span></div>
+          <button class="add-btn" onclick="showToast('${c.name} added to enquiry list!')" title="Enquire"><i class="ti ti-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCarts(btn, type){
+  document.querySelectorAll('#cartFilters .filter-chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  renderCarts(type);
+}
+
+function renderAds(){
+  document.getElementById('adGrid').innerHTML = adPackages.map(a=>`
+    <div class="ad-card">
+      <div class="ad-header">
+        <div class="ad-icon">${a.icon}</div>
+        <div><div class="ad-title">${a.title}</div><div class="ad-category">${a.category}</div></div>
+      </div>
+      <div class="ad-features">${a.features.map(f=>`<div class="ad-feature"><i class="ti ti-check"></i>${f}</div>`).join('')}</div>
+      <div class="ad-footer">
+        <div class="ad-price-tag">${a.price} <small>${a.unit}</small></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Enquiry for ${a.title} sent!')">Get Started</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderJourney(){
+  document.getElementById('journeyGrid').innerHTML = steps.map(s=>`
+    <div class="step-card">
+      <div class="step-num">${s.num}</div>
+      <div class="step-icon">${s.icon}</div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-desc">${s.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('storiesGrid').innerHTML = stories.map(s=>`
+    <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.3rem">
+      <div style="font-size:13.5px;color:var(--text2);font-style:italic;font-weight:300;margin-bottom:1rem;line-height:1.6">"${s.quote}"</div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--earth)">${s.name}</div><div style="font-size:12px;color:var(--text3)">${s.cart} · ${s.city}</div></div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--saffron-dark)">${s.income}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDashboard(){
+  document.getElementById('taskList').innerHTML = tasks.map(t=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;background:${t.urgent&&!t.done?'#FEF3C7':'var(--cream2)'};border-radius:10px">
+      <i class="ti ${t.done?'ti-circle-check':'ti-circle'}" style="font-size:18px;color:${t.done?'var(--green)':t.urgent?'var(--saffron-dark)':'var(--text3)'}"></i>
+      <span style="font-size:13.5px;color:${t.done?'var(--text3)':'var(--text)'};text-decoration:${t.done?'line-through':'none'}">${t.text}</span>
+      ${t.urgent&&!t.done?'<span style="margin-left:auto;font-size:11px;color:var(--saffron-dark);font-weight:600">URGENT</span>':''}
+    </div>
+  `).join('');
+
+  document.getElementById('myCartsGrid').innerHTML = carts.slice(0,3).map(c=>`
+    <div class="cart-card">
+      <div class="cart-img" style="background:#FFF7EB">${c.emoji}</div>
+      <div class="cart-body">
+        <div class="cart-name">${c.name}</div>
+        <div class="cart-meta"><span><i class="ti ti-map-pin"></i>${c.city}</span><span style="color:var(--green)">● Active</span></div>
+        <div class="cart-price-row">
+          <div style="font-size:13px;color:var(--text3)">Earning ₹${(Math.random()*15000+8000).toFixed(0)}/mo</div>
+          <button class="btn btn-ghost btn-sm">Manage</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('partnershipsList').innerHTML = partnerships.map(p=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:0.5px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--saffron-pale);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--saffron-dark)">${p.brand.substring(0,2)}</div>
+        <div><div style="font-weight:500;font-size:14px;color:var(--earth)">${p.brand}</div><div style="font-size:12px;color:var(--text3)">${p.type} · ${p.cart}</div></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--earth)">${p.monthly}</div>
+        <div style="font-size:11px;padding:2px 8px;border-radius:100px;background:${p.status==='Active'?'var(--green-light)':'var(--saffron-pale)'};color:${p.status==='Active'?'var(--green)':'var(--saffron-dark)'};display:inline-block;margin-top:3px">${p.status}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const map={home:0,advertise:1,start:2,dashboard:3};
+  document.querySelectorAll('.nav-tab')[map[page]].classList.add('active');
+}
+
+function switchDashTab(btn, tab){
+  document.querySelectorAll('.inner-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['overview','mycarts','adrevenue'].forEach(t=>{
+    document.getElementById('dash-'+t).style.display = t===tab?'block':'none';
+  });
+}
+
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 3000);
+}
+
+let aiHistory = [];
+async function sendAiMsg(){
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+  appendAiMsg(msg, 'user');
+  const thinking = appendAiMsg('Thinking...', 'bot thinking');
+  document.getElementById('aiSendBtn').disabled = true;
+
+  aiHistory.push({role:'user', content:msg});
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are CartGPT, a helpful advisor for CartMarket — a platform that connects aspiring entrepreneurs with street cart vendors in India. You help users: understand startup costs (₹10,000–₹50,000 range), pick the right cart type (juice, ice cream, food, tea/chai, chaat, etc.), find good locations, get permits, price their products, attract customers, and earn extra income through brand advertising on their carts. Be concise, practical, encouraging, and India-specific. Use ₹ for currency. Keep responses under 100 words.`,
+        messages: aiHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content[0].text;
+    aiHistory.push({role:'assistant', content:reply});
+    thinking.remove();
+    appendAiMsg(reply, 'bot');
+  } catch(e) {
+    thinking.remove();
+    appendAiMsg('Sorry, I\'m having trouble connecting right now. Try again shortly.', 'bot');
+  }
+  document.getElementById('aiSendBtn').disabled = false;
+}
+
+function appendAiMsg(text, cls){
+  const msgs = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg '+cls;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+function sendAiPill(btn){
+  document.getElementById('aiInput').value = btn.textContent;
+  sendAiMsg();
+}
+
+renderCarts();
+renderAds();
+renderJourney();
+renderDashboard();
+</script>
+</body>
+</html>
